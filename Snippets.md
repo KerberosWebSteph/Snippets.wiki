@@ -90,6 +90,11 @@ In android studio
 	  ```
 
 
+> [VIDEO YOUTUBE](https://www.youtube.com/watch?v=GwtpoWZ_78E)
+
+> [LINK SITO](https://enappd.com/blog/google-login-in-ionic-capacitor-app-with-angular/178/)
+
+
 ## Live Reload
 
 ### Su ADV
