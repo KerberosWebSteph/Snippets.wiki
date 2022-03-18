@@ -1,34 +1,7 @@
-1. [Ionic Snippet](#ionic-snippet)
-	- [Chiamate temporizzate](#chiamate-temporizzate)
+# BUILD
 
-# [Ionic Snippets](#ionic-snippet)
-
-Lista di snippet di codice e tricks.
-
-## [Chiamate temporizzate](#chiamate-temporizzate)
-
-- Call
-    ```
-   obs$ = (start: Date, stop: Date) => interval(1000).pipe(
-   		switchMap(_ => {
-   		  // console.log('Doing API call');
-   		  return of(this.isBeginning(start, stop));
-   	    })
-	);
-    ```
-- Controller
-
-    ```private subscription: Subscription;
-    this.subscription = this.lessonsService.obs$().subscribe(res => {
-    	console.log(res);
-    	this.isBeginning = res;
-    });
-    ```
-
-## BUILD
-
-### Android 
-#### DEBUG
+## Android 
+### DEBUG
 
     ionic cap add android
     ionic cap copy 
@@ -39,11 +12,11 @@ Su Android Studio fare la Build per apk
 
 > **OCCHIO ALLE CLASSI PRIVATE**
 
-#### PROD
+### PROD
 
     ionic capacitor build android --prod
     
-### Splashscreen e Icon
+## Splashscreen e Icon
 
     npm install -g cordova-res
 
@@ -63,7 +36,7 @@ res -> new -> Image Assets
 In android studio
 
 
-### Browser
+## Browser
 
     ionic build --engine=browser --prod
 
@@ -125,6 +98,28 @@ In android studio
 `--host`: opzionale.
 
     `ionic serve --external --host=192.168.99.209`
+
+# Altro
+
+## Chiamate temporizzate
+
+- Call
+    ```
+   obs$ = (start: Date, stop: Date) => interval(1000).pipe(
+   		switchMap(_ => {
+   		  // console.log('Doing API call');
+   		  return of(this.isBeginning(start, stop));
+   	    })
+	);
+    ```
+- Controller
+
+    ```private subscription: Subscription;
+    this.subscription = this.lessonsService.obs$().subscribe(res => {
+    	console.log(res);
+    	this.isBeginning = res;
+    });
+    ```
 
 
 ## Login con enter
