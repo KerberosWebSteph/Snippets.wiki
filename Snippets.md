@@ -56,9 +56,9 @@ In android studio
 	- **password: android**
 
 
-	```
-	keytool -list -v -alias androiddebugkey -keystore Users/KW03\.android\debug.keystore
-	```
+	  ```
+	  keytool -list -v -alias androiddebugkey -keystore Users/KW03\.android\debug.keystore
+	  ```
 		
 3. Verrà creata anche su console.cloud.google.com
 
