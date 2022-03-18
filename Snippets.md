@@ -94,18 +94,22 @@ In android studio
 
 > [LINK SITO](https://enappd.com/blog/google-login-in-ionic-capacitor-app-with-angular/178/)
 
+## PROD
 
-## Live Reload
+> [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
 
-### Su ADV
+
+# Live Reload
+
+## Su ADV
 
     ionic capacitor run android -l --external
 
-### Senza aprire una nuova finestra
+## Senza aprire una nuova finestra
 
     ionic serve --no-open
 
-### Con Server aperto
+## Con Server aperto
 
 `--host`: opzionale.
 
