@@ -64,9 +64,10 @@ In android studio
 
 4. Usare la chiave di OAuth creata nel punto 1) per autenticazione web e app.
 
-	- in index.html aggiunger 
+	- in index.html aggiungere
 
 	   ```
+           <meta name="google-signin-scope" content="profile email" />
 	   <meta name="google-signin-client_id" content="<token OAuth>" />
 	   ```
 		
