@@ -46,9 +46,11 @@ In android studio
 ## DEBUG
 
 1. da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
+
 	- Inserire localhost e localhost:8100
 	
 2. andare su Firebase e creare un'applicazione android
+
 	- nome pacchetto uguale ad applicazione
 	- creare uno SHA1 con il seguente comando
 	- **password: android**
@@ -61,26 +63,31 @@ In android studio
 3. Verrà creata anche su console.cloud.google.com
 
 4. Usare la chiave di OAuth creata nel punto 1) per autenticazione web e app.
+
 	- in index.html aggiunger 
-	```
-	<meta name="google-signin-client_id" content="<token OAuth>" />
-	```
+
+	   ```
+	   <meta name="google-signin-client_id" content="<token OAuth>" />
+	   ```
 		
 	- Aggiungere in capacitor.json:
-	```
-	"GoogleAuth": {
-	  "scopes": ["profile","email"],
-	  "serverClientId": "<token OAuth>",
-	  "androidClientId": "<token OAuth>",
-	  "clientId": "<token OAuth>",
-	  "forceCodeForRefreshToken": true,
-	  "grantOfflineAccess": false
-	}
-	```
+
+	   ```
+	   "GoogleAuth": {
+	     "scopes": ["profile","email"],
+	     "serverClientId": "<token OAuth>",
+	     "androidClientId": "<token OAuth>",
+	     "clientId": "<token OAuth>",
+	     "forceCodeForRefreshToken": true,
+	     "grantOfflineAccess": false
+	   }
+	   ```
+
 	- in string.xml (android > app > src > main > res)
-	```
-	<string name="server_client_id"> <token OAuth> </string>
-	```
+
+	  ```
+	  <string name="server_client_id"> <token OAuth> </string>
+	  ```
 
 
 ## Live Reload
