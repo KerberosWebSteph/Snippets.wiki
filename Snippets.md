@@ -104,6 +104,8 @@ In android studio
 
 # DEEPLINK
 
+[Link Capacitor](https://capacitorjs.com/docs/guides/deep-links#create-site-association-file)
+
 In app.component.ts importare:
 
 ```
