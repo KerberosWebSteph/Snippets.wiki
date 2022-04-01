@@ -100,6 +100,70 @@ In android studio
 > [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
 
 
+
+
+# DEEPLINK
+
+In app.component.ts importare:
+
+```
+import { Component, NgZone } from '@angular/core';
+import { Router } from '@angular/router';
+import { App, URLOpenListenerEvent } from '@capacitor/app';
+```
+
+Poi nel costruttore:
+
+```
+constructor(private router: Router, private zone: NgZone) {
+    this.initializeApp();
+}
+```
+
+
+Infine aggiungere la funzione:
+
+```
+addDeeplinkListener() {
+    App.addListener('appUrlOpen', (event: URLOpenListenerEvent) => {
+        this.zone.run(() => {
+            // Example url: https://businesstest.thegaintime.com/tabs/tab2
+            // slug = /tabs/tab2
+            const slug = event.url.split(".com").pop();
+            if (slug) {
+                this.router.navigateByUrl(slug);
+            }
+            // If no match, do nothing - let regular routing
+            // logic take over
+        });
+    });
+}
+```
+
+## Creare file assetlinks.json
+
+1. Creare il fingerprint SHA256 dell'apk
+2. Andare in questo [link](https://developers.google.com/digital-asset-links/tools/generator) e generare il JSON
+3. Copiare il file all'interno della cartella del sito principale (es. businesstest.thegaintime.com) `.well-known/assetlinks.json`
+4. Tornare sul sito e testare se è stato fatto correttamente
+5. Aggiungere intent-filter in `AndroidManifest.xml:
+   ```
+   <intent-filter android:autoVerify="true">
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="[scheme]" android:host="[host]" />
+   </intent-filter>
+   ```
+   
+   `[scheme]`: Prima parte dell'url
+   `[host]`: Parte seconda dell'url
+   `[path]`: path dell'applicazione dove mandare l'utente
+
+   Esempio completo: [scheme]://[host]/[path]
+
+   
+
 # Live Reload
 
 ## Su ADV
