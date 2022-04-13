@@ -344,3 +344,7 @@ Esterno:
 	.pattern('[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$')]
 	
 
+# UPDATE
+
+	ng update @angular/core @angular/cli --force
+	npm install @ionic/angular-toolkit@latest
