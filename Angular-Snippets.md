@@ -1,5 +1,3 @@
-# Altro
-
 ## Chiamate temporizzate
 
 - Call
