@@ -223,7 +223,7 @@ NODE_ENV=qa npx cap run ios     #NODE_ENV=qa npx cap run android
 
 IMPORTANTE: usare git bash per questi comandi
 
-Infine aggiungere `google-services.json` in `android/app`
+Infine aggiungere `google-services.json` in `android/app`, **bisogna cambiarlo ad ogni build**
 
 
 # DEEPLINK
