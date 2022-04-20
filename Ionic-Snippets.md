@@ -225,6 +225,8 @@ IMPORTANTE: usare git bash per questi comandi
 
 Infine aggiungere `google-services.json` in `android/app`, **bisogna cambiarlo ad ogni build**
 
+Per fare lo switch delle build scegliere la build sulla sinistra in Android Studio, se ancora non ci sono le build andare in file > Sync Project with Gradle Files
+
 
 # DEEPLINK
 
