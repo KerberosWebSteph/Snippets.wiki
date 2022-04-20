@@ -90,6 +90,7 @@ In android studio
 	  <string name="server_client_id"> <token OAuth> </string>
 	  ```
 
+5. Infine aggiungere `google-services.json` in `android/app`
 
 > [VIDEO YOUTUBE](https://www.youtube.com/watch?v=GwtpoWZ_78E)
 
@@ -99,7 +100,130 @@ In android studio
 
 > [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
 
+# APPLICATIONID DINAMICO IN BASE A BUILD
 
+> Bisogna per forza usare capacitor.config.ts per poter avere appid dinamico.
+
+Prima di aggiungere ios e android
+
+```
+npm run build
+```
+
+Poi procedere con 
+
+```
+npm install @capacitor/ios @capacitor/android
+npx cap add ios
+npx cap add android
+```
+
+
+Quindi modificare `build.gradle` in `/android/app/build.gradle` e sotto il blocco `android` aggiungere
+
+```
+flavorDimensions "environment"
+productFlavors {
+    free {
+       dimension "environment"
+       applicationIdSuffix ".free"
+       manifestPlaceholders = [displayName:"My App free"]
+    }
+    pro {
+       dimension "environment"
+       applicationIdSuffix ".pro"
+       manifestPlaceholders = [displayName:"My App pro"]
+   }
+}
+```
+
+* Android does not provide a “default” flavor. In this guide, the non-QA environment is called “dev”.
+* applicationIdSuffix will append .qa to the end of the bundle ID.
+* manifestPlaceholders are values that are usable in AndroidManifest.xml.
+	
+Ma è possibile aggiungere altre opzioni.
+
+In `capacitor.config.ts` cambiare il file in:
+
+```
+import {CapacitorConfig} from '@capacitor/cli';
+
+let config: CapacitorConfig;
+
+const baseConfig: CapacitorConfig = {
+  appId: 'com.test.app',
+  appName: 'test-app',
+  webDir: 'www',
+  bundledWebRuntime: false
+};
+
+switch (process.env.NODE_ENV) {
+  case 'pro':
+    config = {
+      ...baseConfig,
+      android: {
+        flavor: 'pro',
+      },
+      plugins: {
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        GoogleAuth: {
+          scopes: ['profile', 'email'],
+          serverClientId: '691447953280-3epm6emn8r8npqo463318073rrj7s8qj.apps.googleusercontent.com',
+          clientId: '691447953280-3epm6emn8r8npqo463318073rrj7s8qj.apps.googleusercontent.com'
+        }
+      }
+    };
+    break;
+    case 'free':
+    config = {
+      ...baseConfig,
+      android: {
+        flavor: 'free',
+      },
+      plugins: {
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        GoogleAuth: {
+          scopes: ['profile', 'email'],
+          serverClientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com',
+          clientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com'
+        }
+      }
+    };
+    break;
+  default:
+    config = {
+      ...baseConfig,
+      android: {
+        flavor: 'pro',
+      },
+      plugins: {
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        GoogleAuth: {
+          scopes: ['profile', 'email'],
+          serverClientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com',
+          clientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com'
+        }
+      }
+    };
+    break;
+}
+
+
+export default config;
+```
+
+E nello switch aggiungere chiavi che si usano nelle rispettive build.
+
+Infine per eseguire una build specifica usare i comandi:
+
+```
+NODE_ENV=qa npx cap copy
+NODE_ENV=qa npx cap run ios     #NODE_ENV=qa npx cap run android
+```
+
+IMPORTANTE: usare git bash per questi comandi
+
+Infine aggiungere `google-services.json` in `android/app`
 
 
 # DEEPLINK
