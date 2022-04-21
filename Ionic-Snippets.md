@@ -143,6 +143,8 @@ productFlavors {
 	
 Ma è possibile aggiungere altre opzioni.
 
+Inoltre si possono cambiare le build come indicato [qui](https://developer.android.com/studio/build/build-variants#build-types)
+
 In `capacitor.config.ts` cambiare il file in:
 
 ```
