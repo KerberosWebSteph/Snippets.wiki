@@ -139,7 +139,7 @@ productFlavors {
 
 * Android does not provide a “default” flavor. In this guide, the non-QA environment is called “dev”.
 * applicationIdSuffix will append .qa to the end of the bundle ID.
-* manifestPlaceholders are values that are usable in AndroidManifest.xml.
+* manifestPlaceholders are values that are usable in AndroidManifest.xml. `android:label="${displayName}"`
 	
 Ma è possibile aggiungere altre opzioni.
 
