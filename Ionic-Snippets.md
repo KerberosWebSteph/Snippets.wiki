@@ -1,40 +1,62 @@
 # BUILD
 
 ## Android 
+
+Per aggiungere il progetto per android:
+```
+ionic cap add android
+```
+
 ### DEBUG
 
-    ionic cap add android
-    ionic cap copy 
-    ionic cap sync
-    ionic cap open android
+Comandi per fare la build debug:
+```
+NODE_ENV=dev ionic cap copy
+NODE_ENV=dev ionic cap sync
+NODE_ENV=dev ionic cap build android
+```
 
 Su Android Studio fare la Build per apk
 
 > **OCCHIO ALLE CLASSI PRIVATE**
 
-### PROD
+### TEST
 
-    ionic capacitor build android --prod
+Comandi per fare la build test:
+```
+NODE_ENV=intest ionic cap copy -c=test
+NODE_ENV=intest ionic cap sync -c=test
+NODE_ENV=intest ionic cap build android -c=test
+```
+
+
+### PROD
+Comandi per fare la build prod:
+```
+NODE_ENV=prod ionic cap copy -c=production
+NODE_ENV=prod ionic cap sync -c=production
+NODE_ENV=prod ionic cap build android -c=production
+```
     
 ## Splashscreen e Icon
-
-    npm install -g cordova-res
-
+Installare la libreria di Cordova:
+```
+npm install -g cordova-res
+```
 cordova-res expects a Cordova-like structure: place one icon and one splash screen file in a top-level resources folder within your project, like so:
 
-resources/
-├── icon.png
-└── splash.png
-Next, run the following to generate all images then copy them into the native projects:
+* resources/
+    * icon.png
+    * splash.png
+    * android/
+        * icon-background.png
+        * icon-foreground.png
 
-    cordova-res ios --skip-config --copy
-    cordova-res android --skip-config --copy
-
-
-**Oppure**
-res -> new -> Image Assets
-In android studio
-
+Per generare le icone e lo splashscreen:
+```
+cordova-res ios --skip-config --copy
+cordova-res android --skip-config --copy
+```
 
 ## Browser
 
@@ -45,11 +67,11 @@ In android studio
 
 ## DEBUG
 
-1. da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
+0. Nel caso non Firebase non creasse una chiave web in automatico, da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
 
 	- Inserire localhost e localhost:8100
 	
-2. andare su Firebase e creare un'applicazione android
+1. andare su Firebase e creare un'applicazione android
 
 	- nome pacchetto uguale ad applicazione
 	- creare uno SHA1 con il seguente comando
@@ -60,9 +82,9 @@ In android studio
 	  keytool -list -v -alias androiddebugkey -keystore Users/KW03\.android\debug.keystore
 	  ```
 		
-3. Verrà creata anche su console.cloud.google.com
+2. Verrà creata su console.cloud.google.com una chiave tipo `Android` e una `Applicazione web`
 
-4. Usare la chiave di OAuth creata nel punto 1) per autenticazione web e app.
+3. Usare la chiave `Applicazione web` creata nel punto 1) per autenticazione web e app.
 
 	- in index.html aggiungere
 
@@ -71,7 +93,7 @@ In android studio
 	   <meta name="google-signin-client_id" content="<token OAuth>" />
 	   ```
 		
-	- Aggiungere in capacitor.json:
+	- Aggiungere in capacitor.config.ts:
 
 	   ```
 	   "GoogleAuth": {
@@ -89,8 +111,10 @@ In android studio
 	  ```
 	  <string name="server_client_id"> <token OAuth> </string>
 	  ```
+        
+        - Le api in capacitor.config.ts vanno messe a mano e non con l'env perchè nelle build carica prima il ts e poi l'environment, poi si possono usare le diverse api key usando i flavors di android
 
-5. Infine aggiungere `google-services.json` in `android/app`
+4. Infine aggiungere `google-services.json` in `android/app` **(in base alla versione della build)**
 
 > [VIDEO YOUTUBE](https://www.youtube.com/watch?v=GwtpoWZ_78E)
 
@@ -100,7 +124,7 @@ In android studio
 
 > [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
 
-# APPLICATIONID DINAMICO IN BASE A BUILD
+# Api Key e AppId in base alla build
 
 > Bisogna per forza usare capacitor.config.ts per poter avere appid dinamico.
 
@@ -309,3 +333,9 @@ addDeeplinkListener() {
 `--host`: opzionale.
 
     `ionic serve --external --host=192.168.99.209`
+
+
+# Pubblicare app
+
+* [Firmare app creando un keystore](https://developer.android.com/studio/publish/app-signing)
+* [Pubblicare e update](https://support.google.com/googleplay/android-developer/answer/9859350?hl=en)
