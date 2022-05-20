@@ -37,7 +37,58 @@ NODE_ENV=prod ionic cap copy -c=production
 NODE_ENV=prod ionic cap sync -c=production
 NODE_ENV=prod ionic cap build android -c=production
 ```
+
+
+> [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
     
+
+## iOS
+
+- npm install @capacitor/ios
+    - sudo gem install cocoapods (se cocoa pods manca)
+- Ionic cap add iOS
+1. Right-click on Terminal in Finder
+2. Get Info
+3. Open with Rosetta
+I installed a gem that seems to be related to the symbol not found in the error:
+sudo gem install ffi 
+- ionic cap copy -c=production
+- ionic cap sync -c=production
+- NODE_ENV=prod ionic cap build ios -c=production
+
+Per Google Auth
+- Copiare CLIENT_ID generato nel plist di firebase
+- Copiare REVERSE_CLIENT_ID dal file scaricato da google in	 APP > Info > URL Types
+
+![Schermata 2022-05-18 alle 09 56 33](https://user-images.githubusercontent.com/93142007/169546647-a57f291c-20cf-40c6-bd6e-0f50c39ee846.png)
+
+**Per avere Google Signin bisogna per forza avere anche Apple Signin**
+
+### Per pubblicare su Apple Store
+- Generare certificato Distribution
+- Andare in Accesso Portachiavi > Assistente Certificato > Richiedi un certificato da un’autorità di certificazione
+
+![Visore ticket](https://user-images.githubusercontent.com/93142007/169546811-8eb4e0d5-087d-4997-92ca-1ea05643aca4.png)
+
+- Inserire la mail e salvare su disco
+
+![Assistente Certificato](https://user-images.githubusercontent.com/93142007/169547021-89875ace-20bb-4f92-aeff-4aa753bd8f30.png)
+
+- Andare su [developer.apple.com](http://developer.apple.com/) > Certificates > Adde certificates > selezinare Apple Distribution > Caricare il file appena salvato
+- Fare download del certificato e cliccare due volte per installarlo
+- Finito questo andare su Xcode
+- Selezionare sempre App da sinistra (mai Pods)
+- Correggere gli errori per info.plist e aggiungere le seguenti voci:
+![Schermata 2022-05-13 alle 13 53 23](https://user-images.githubusercontent.com/93142007/169547099-2a60d17c-aa9a-4ba6-a1a2-b05ce1417340.png)
+- Assicurarsi che le icone siano giuste, in caso generarle da sito (sennò non fa caricare l’app)
+- Andare su Product > Archive
+- Cliccare su Validate e poi Deployment
+
+## Browser
+
+    ionic build --engine=browser --prod
+
+
 ## Splashscreen e Icon
 Installare la libreria di Cordova:
 ```
@@ -58,9 +109,6 @@ cordova-res ios --skip-config --copy
 cordova-res android --skip-config --copy
 ```
 
-## Browser
-
-    ionic build --engine=browser --prod
 
 
 # GOOGLE AUTH API
@@ -120,9 +168,6 @@ cordova-res android --skip-config --copy
 
 > [LINK SITO](https://enappd.com/blog/google-login-in-ionic-capacitor-app-with-angular/178/)
 
-## PROD
-
-> [Guida apk firmata](https://developer.android.com/studio/publish/app-signing#generate-key)
 
 # Api Key e AppId in base alla build
 
@@ -252,6 +297,30 @@ IMPORTANTE: usare git bash per questi comandi
 Infine aggiungere `google-services.json` in `android/app`, **bisogna cambiarlo ad ogni build**
 
 Per fare lo switch delle build scegliere la build sulla sinistra in Android Studio, se ancora non ci sono le build andare in file > Sync Project with Gradle Files
+
+# Apple Signing
+
+- npm i @capacitor-community/apple-sign-in
+- Nella funzione per apple signing
+    if (this.platform.is("ios")) {
+      let options: SignInWithAppleOptions = {
+        clientId: "com.gaintime.app.dev",
+        redirectURI: "https://www.api.thegaintime.com/login",
+        scopes: "email name"
+      };
+
+      SignInWithApple.authorize(options)
+        .then((result: SignInWithAppleResponse) => {
+          console.log(result);
+          // Handle user information
+          // Validate token with server and create new session
+        })
+        .catch((error) => {
+          // Handle error
+        });
+    }
+
+- In Xcode > App > Signing & Capabilities > Aggiungere “Sign in with Apple”
 
 
 # DEEPLINK
