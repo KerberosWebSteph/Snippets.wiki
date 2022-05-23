@@ -395,7 +395,7 @@ addDeeplinkListener() {
 
 ## iOS
 
-PS. I test si possono fare solo su dispositivo fisico, per usare un dispositivo registrare l’UUID su sito sviluppatori.
+PS. I test si possono fare solo su dispositivo fisico, per usare un dispositivo registrare l’UDID su sito sviluppatori.
 
 **Prerequisiti**
 1. Aggiungere certificato “Apple Push Notification service SSL (Sandbox & Production) 
