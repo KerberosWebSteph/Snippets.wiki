@@ -111,7 +111,7 @@ cordova-res android --skip-config --copy
 
 
 
-# GOOGLE AUTH API
+# Google Auth API
 
 ## DEBUG
 
@@ -385,7 +385,76 @@ addDeeplinkListener() {
 
    Esempio completo: [scheme]://[host]/[path]
 
-   
+# Push Notifications
+
+[Link Capacitor](https://capacitorjs.com/docs/guides/push-notifications-firebase)
+
+## Android
+
+**Da scrivere**
+
+## iOS
+
+PS. I test si possono fare solo su dispositivo fisico, per usare un dispositivo registrare l’UUID su sito sviluppatori.
+
+**Prerequisiti**
+1. Aggiungere certificato “Apple Push Notification service SSL (Sandbox & Production) 
+    - Andare su https://developer.apple.com/account/resources/certificates/list  
+    - Selezionare l’App ID dal menù 
+    - Prendere il certificato CSR dal server e caricarlo. Se da plesk andare in Domini > selezionare il dominio >  Certificati SSL/TLS > Impostazioni avanzate > Selezionare di nuovo il dominio > Andare in fondo e salvare in un file la chiave CSR
+2. Creare una chiave APNS - Andare su https://developer.apple.com/account/resources/certificates/list 
+    - Andare nel menù Keys - Cliccare sul + e aggiungere Apple Push Notifications service (APNs)
+3. Su Xcode aggiungere Push Norifications da “Signing & Capabilities” Da questa finestra premere il pulsante + quando la tab “All” è selezionata, così lo aggiunge a tutte le build 
+
+**Firebase**
+1. Aggiungere App iOS
+2. Il Bundle ID deve essere uguale a appId configurato in capacitor.config.ts (si può cambiare anche direttamente in capacitor.config.json all’interno del progetto ios.
+3. Fare il download di GoogleService-Info.plist e copiarlo all’interno del progetto (stesso livello info.plist)
+4. Aggiungere la Firebase SDK via CocoaPods 
+    - Modificare il file Podfile sotto il progetto Pods e aggiungere sotto “target ‘App’ do”   pod 'Firebase/Messaging' 
+    - Fare l’update del progetto con ionic cap update ios
+5. Aggiungere codice per inizializzare Firebase 
+    - Aggiungere a AppDelegate.swift “import Firebase” in cima al file e all’interno di `application(didFinishLaunchingWithOptions)` copiare `FirebaseApp.configure()`  
+
+```
+import UIKit
+import Capacitor
+import Firebase
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+  var window: UIWindow?
+
+
+  func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    // Override point for customization after application launch.
+    FirebaseApp.configure()
+    return true
+  }
+
+  func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    Messaging.messaging().apnsToken = deviceToken
+    Messaging.messaging().token(completion: { (token, error) in
+      if let error = error {
+          NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+      } else if let token = token {
+          NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: token)
+      }
+    })
+  }
+
+  func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+    NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+  }
+```
+
+6. Upload della APNS key su Firebase 
+    - Su Firebase, andare in un progetto cliccando sulla rotellina e andare in Cloud Messaging > Configurazione app Apple 
+    - Cambiare “Chiave di autenticazione del servizio APN” 
+    - ID chiave: Copiare Key ID che si trova in Certificates, Identifiers & Profiles > Keys e selezionare la chiave che si vuole usare
+     - ID Team: Lo si trova in alto a destra sotto il nome
+
 
 # Live Reload
 
