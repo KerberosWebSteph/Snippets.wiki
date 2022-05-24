@@ -143,3 +143,8 @@ Locale:
 Esterno:
     /c/xampp/php/php.exe -S 192.168.99.209:8000
 
+## Test array se contiene uno dei valori indicati
+
+```
+[1, 2, 3].find((value) => value == modalType) != undefined;
+```
