@@ -477,3 +477,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 * [Firmare app creando un keystore](https://developer.android.com/studio/publish/app-signing)
 * [Pubblicare e update](https://support.google.com/googleplay/android-developer/answer/9859350?hl=en)
+
+
+# Cambiare nome output apk
+
+https://www.geeksforgeeks.org/how-to-change-the-default-generated-apk-name-in-android-studio/
