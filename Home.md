@@ -1,7 +1,7 @@
-# Upload Build Plesk
-
-1. cartella progetto
-2. Remove di tutti i file tranne .htaccess (con spunta nel popup)
-3. Carica zip
-4. Estrai zip
-5. Rimuovi zip
+# Home
+- [Angular](Angular-Typescript-Snippets.md)
+- [Changelog](changelog-cheatsheet.md)
+- [Ionic](Ionic-Snippets.md)
+- [Plesk](Plesk.md)
+- [Regex](Regex.md)
+- [Symfony](Symfony-snippets.md)

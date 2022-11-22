@@ -24,7 +24,7 @@ npm run release -- --release-as 1.1.0
 
 Release (1.0.0 --> 1.0.1)
 ```
-npm run release -- --release-as minor
+npm run release
 ```
 
 Minor release (1.0.0 --> 1.1.0)
