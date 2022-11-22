@@ -1,9 +1,31 @@
 # Contenuti
 
-- [Build](#Build)
-  - [Init Capacitor](#Init-Capacitor)
-  - [Android](#Android)
-  - [iOS](#iOS)
+<details><summary>Espandi contenuti</summary>
+    - [Build](#Build)
+      - [Init Capacitor](#Init-Capacitor)
+      - [Android](#Android)
+      - [iOS](#iOS)
+      - [Browser](#Browser)
+    - [Splashscreen e Icon](#Splashscreen-e-Icon)
+    - [Google Auth API](#Google-Auth-API)
+      - [Debug](#Debug)
+    - [Apple Signing](#Apple-Signing)
+    - [Firebase Login](#Firebase-Login)
+      - [Google Signin](#Google-Signin)
+      - [Facebook Signin](#Facebook-Signin)
+    - [Api Key e AppId in base alla build](#Api-Key-e-AppId-in-base-alla-build)
+    - [Deeplink](#Deeplink)
+      - [Creare file assetlinks.json](#Creare-file-assetlinks.json)
+    - [Push Notifications](#Push-Notifications)
+      - [Android](#Android)
+      - [iOS](#iOS)
+    - [Live Reload](#Live-Reload)
+      - [Su ADV](#Su-ADV)
+      - [Senza aprire una nuova finestra](#Senza-aprire-una-nuova-finestra)
+      - [Con Server aperto](#Con-Server-aperto)
+    - [Pubblicare app](#Pubblicare-app)
+    - [Cambiare nome output apk](#Cambiare-nome-output-apk)
+</details>
 
 # Build
 
@@ -117,7 +139,7 @@ Per Google Auth
     ionic build --engine=browser --prod
 
 
-## Splashscreen e Icon
+# Splashscreen e Icon
 Installare la libreria di Cordova:
 ```
 npm install -g cordova-res
@@ -141,7 +163,7 @@ cordova-res android --skip-config --copy
 
 # Google Auth API
 
-## DEBUG
+## Debug
 
 1. Nel caso non Firebase non creasse una chiave web in automatico, da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
 
@@ -195,6 +217,114 @@ cordova-res android --skip-config --copy
 > [VIDEO YOUTUBE](https://www.youtube.com/watch?v=GwtpoWZ_78E)
 
 > [LINK SITO](https://enappd.com/blog/google-login-in-ionic-capacitor-app-with-angular/178/)
+
+# Firebase Login
+1. Creare un progetto su [Firebase](https://console.firebase.google.com/) 
+2. Installare firebase con npm:
+```
+npm install firebase
+```
+
+3. Inizializzare Firebase (in caso arrivi da API)
+```typescript
+
+import { initializeApp } from 'firebase/app';
+
+// in caso arrivi da API
+getFirebaseSDK(): void {
+    this.appLoginConfigurationService._appLoginSocial.subscribe({
+        next: (res) => {
+            if ( res ) {
+                this.firebaseSDK = res;
+                if ( this.firebaseSDK.enable ) {
+                    initializeApp(this.firebaseSDK);
+                }
+            }
+        }
+    });
+}
+
+// Se scritto a mano
+
+getFirebaseSDK(): void {
+	this.firebaseSDK = {
+        // Informazioni che si ottengono alla creazione del progetto su Firebase
+	}
+	initializeApp(this.firebaseSDK);
+}
+```
+
+## Google Signin
+
+[Link](https://firebase.google.com/docs/auth/web/google-signin)
+
+1. Attivare il Login con Google da Firebase andando in:
+   - Authentication
+   - Sign-in method
+   - Attivare in `Provider aggiunti` Google
+
+2. Copiare il seguente codice in una funzione al click del pulsante:
+
+```typescript
+socialLogin(): void {
+    const auth = getAuth();
+    
+    provider = new GoogleAuthProvider();
+    provider.addScope('profile');
+    provider.addScope('email');
+    provider.setCustomParameters({
+        prompt: 'select_account' // Per far scegliere ad ogni login l'account
+    });
+    
+    signInWithPopup(auth, provider)
+        .then((result) => {
+            // This gives you a Google Access Token. You can use it to access the Google API.
+            let credential = null;
+            credential = GoogleAuthProvider.credentialFromResult(result);
+            this.socialAuth(credential); // API
+        }).catch(() => {
+            // Handle Errors here.
+        });
+    }
+}
+```
+
+## Facebook Signin
+
+[Link](https://firebase.google.com/docs/auth/web/facebook-login)
+
+1. Attivare il Login con Facebook da Firebase andando in:
+   - Authentication
+   - Sign-in method
+   - Attivare in `Provider aggiunti` Facebook
+
+2. Copiare il seguente codice in una funzione al click del pulsante:
+
+```typescript
+socialLogin(): void {
+    const auth = getAuth();
+
+	provider = new FacebookAuthProvider();
+	provider.addScope('user_hometown');
+	provider.addScope('user_birthday');
+	provider.addScope('public_profile');
+	provider.addScope('email');
+	provider.setCustomParameters({
+		'display': 'popup'
+	});
+    
+    signInWithPopup(auth, provider)
+        .then((result) => {
+            // This gives you a Google Access Token. You can use it to access the Google API.
+            let credential = null;
+            credential = FacebookAuthProvider.credentialFromResult(result);
+            this.socialAuth(credential); // API
+        }).catch(() => {
+            // Handle Errors here.
+        });
+    }
+}
+```
 
 
 # Api Key e AppId in base alla build
@@ -267,8 +397,8 @@ switch (process.env.NODE_ENV) {
         // eslint-disable-next-line @typescript-eslint/naming-convention
         GoogleAuth: {
           scopes: ['profile', 'email'],
-          serverClientId: '691447953280-3epm6emn8r8npqo463318073rrj7s8qj.apps.googleusercontent.com',
-          clientId: '691447953280-3epm6emn8r8npqo463318073rrj7s8qj.apps.googleusercontent.com'
+          serverClientId: '<server_client_id>',
+          clientId: '<client_id>'
         }
       }
     };
@@ -283,8 +413,8 @@ switch (process.env.NODE_ENV) {
         // eslint-disable-next-line @typescript-eslint/naming-convention
         GoogleAuth: {
           scopes: ['profile', 'email'],
-          serverClientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com',
-          clientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com'
+          serverClientId: '<server_client_id>',
+          clientId: '<client_id>'
         }
       }
     };
@@ -299,8 +429,8 @@ switch (process.env.NODE_ENV) {
         // eslint-disable-next-line @typescript-eslint/naming-convention
         GoogleAuth: {
           scopes: ['profile', 'email'],
-          serverClientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com',
-          clientId: '691447953280-8he6vnaa1g6o5sqejb77ugomagkujo74.apps.googleusercontent.com'
+          serverClientId: '<server_client_id>',
+	      clientId: '<client_id>'
         }
       }
     };
@@ -317,10 +447,11 @@ Infine per eseguire una build specifica usare i comandi:
 
 ```
 NODE_ENV=qa npx cap copy
-NODE_ENV=qa npx cap run ios     #NODE_ENV=qa npx cap run android
+NODE_ENV=qa npx cap run ios     
+NODE_ENV=qa npx cap run android
 ```
 
-IMPORTANTE: usare git bash per questi comandi
+> IMPORTANTE: usare cmd per questi comandi
 
 Infine aggiungere `google-services.json` in `android/app`, **bisogna cambiarlo ad ogni build**
 
@@ -351,13 +482,13 @@ Per fare lo switch delle build scegliere la build sulla sinistra in Android Stud
 - In Xcode > App > Signing & Capabilities > Aggiungere “Sign in with Apple”
 
 
-# DEEPLINK
+# Deeplink
 
 [Link Capacitor](https://capacitorjs.com/docs/guides/deep-links#create-site-association-file)
 
 In app.component.ts importare:
 
-```
+```typescript
 import { Component, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { App, URLOpenListenerEvent } from '@capacitor/app';
@@ -365,8 +496,9 @@ import { App, URLOpenListenerEvent } from '@capacitor/app';
 
 Poi nel costruttore:
 
-```
-constructor(private router: Router, private zone: NgZone) {
+```typescript
+constructor(private router: Router, private zone: NgZone)
+{
     this.initializeApp();
 }
 ```
@@ -374,18 +506,15 @@ constructor(private router: Router, private zone: NgZone) {
 
 Infine aggiungere la funzione:
 
-```
-addDeeplinkListener() {
+```typescript
+addDeeplinkListener() 
+{
     App.addListener('appUrlOpen', (event: URLOpenListenerEvent) => {
         this.zone.run(() => {
-            // Example url: https://businesstest.thegaintime.com/tabs/tab2
-            // slug = /tabs/tab2
             const slug = event.url.split(".com").pop();
             if (slug) {
                 this.router.navigateByUrl(slug);
             }
-            // If no match, do nothing - let regular routing
-            // logic take over
         });
     });
 }
@@ -398,7 +527,7 @@ addDeeplinkListener() {
 3. Copiare il file all'interno della cartella del sito principale (es. businesstest.thegaintime.com) `.well-known/assetlinks.json`
 4. Tornare sul sito e testare se è stato fatto correttamente
 5. Aggiungere intent-filter in `AndroidManifest.xml:
-   ```
+   ```xml
    <intent-filter android:autoVerify="true">
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
@@ -407,11 +536,10 @@ addDeeplinkListener() {
    </intent-filter>
    ```
    
-   `[scheme]`: Prima parte dell'url
-   `[host]`: Parte seconda dell'url
-   `[path]`: path dell'applicazione dove mandare l'utente
-
-   Esempio completo: [scheme]://[host]/[path]
+   + `[scheme]`: Prima parte dell'url
+   + `[host]`: Parte seconda dell'url
+   + `[path]`: path dell'applicazione dove mandare l'utente
+   + Esempio completo: `[scheme]://[host]/[path]`
 
 # Push Notifications
 
@@ -426,23 +554,23 @@ addDeeplinkListener() {
 PS. I test si possono fare solo su dispositivo fisico, per usare un dispositivo registrare l’UDID su sito sviluppatori.
 
 **Prerequisiti**
-1. Aggiungere certificato “Apple Push Notification service SSL (Sandbox & Production) 
-    - Andare su https://developer.apple.com/account/resources/certificates/list  
-    - Selezionare l’App ID dal menù 
-    - Prendere il certificato CSR dal server e caricarlo. Se da plesk andare in Domini > selezionare il dominio >  Certificati SSL/TLS > Impostazioni avanzate > Selezionare di nuovo il dominio > Andare in fondo e salvare in un file la chiave CSR
-2. Creare una chiave APNS - Andare su https://developer.apple.com/account/resources/certificates/list 
+1. Aggiungere certificato “Apple Push Notification service SSL (Sandbox & Production)
+    - Andare su https://developer.apple.com/account/resources/certificates/list 
+    - Selezionare l’App ID dal menù
+    - Prendere il certificato CSR dal server e caricarlo. Se da plesk andare in Domini > selezionare il dominio > Certificati SSL/TLS > Impostazioni avanzate > Selezionare di nuovo il dominio > Andare in fondo e salvare in un file la chiave CSR
+2. Creare una chiave APNS - Andare su https://developer.apple.com/account/resources/certificates/list
     - Andare nel menù Keys - Cliccare sul + e aggiungere Apple Push Notifications service (APNs)
-3. Su Xcode aggiungere Push Norifications da “Signing & Capabilities” Da questa finestra premere il pulsante + quando la tab “All” è selezionata, così lo aggiunge a tutte le build 
+3. Su Xcode aggiungere Push Norifications da “Signing & Capabilities” Da questa finestra premere il pulsante + quando la tab “All” è selezionata, così lo aggiunge a tutte le build
 
 **Firebase**
 1. Aggiungere App iOS
-2. Il Bundle ID deve essere uguale a appId configurato in capacitor.config.ts (si può cambiare anche direttamente in capacitor.config.json all’interno del progetto ios.
-3. Fare il download di GoogleService-Info.plist e copiarlo all’interno del progetto (stesso livello info.plist)
-4. Aggiungere la Firebase SDK via CocoaPods 
-    - Modificare il file Podfile sotto il progetto Pods e aggiungere sotto “target ‘App’ do”   pod 'Firebase/Messaging' 
+2. Il `Bundle ID` deve essere uguale a `appId` configurato in `capacitor.config.ts` (si può cambiare anche direttamente in `capacitor.config.json` all’interno del progetto ios).
+3. Fare il download di `GoogleService-Info.plist` e copiarlo all’interno del progetto (stesso livello `info.plist`)
+4. Aggiungere la Firebase SDK via CocoaPods
+    - Modificare il file Podfile sotto il progetto Pods e aggiungere sotto “target ‘App’ do” pod 'Firebase/Messaging'
     - Fare l’update del progetto con ionic cap update ios
-5. Aggiungere codice per inizializzare Firebase 
-    - Aggiungere a AppDelegate.swift “import Firebase” in cima al file e all’interno di `application(didFinishLaunchingWithOptions)` copiare `FirebaseApp.configure()`  
+5. Aggiungere codice per inizializzare Firebase
+    - Aggiungere a `AppDelegate.swif`t “import Firebase” in cima al file e all’interno di `application(didFinishLaunchingWithOptions)` copiare `FirebaseApp.configure()` 
 
 ```
 import UIKit
@@ -453,7 +581,6 @@ import Firebase
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
   var window: UIWindow?
-
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // Override point for customization after application launch.
@@ -477,28 +604,28 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   }
 ```
 
-6. Upload della APNS key su Firebase 
-    - Su Firebase, andare in un progetto cliccando sulla rotellina e andare in Cloud Messaging > Configurazione app Apple 
-    - Cambiare “Chiave di autenticazione del servizio APN” 
+6. Upload della APNS key su Firebase
+    - Su Firebase, andare in un progetto cliccando sulla rotellina e andare in Cloud Messaging > Configurazione app Apple
+    - Cambiare “Chiave di autenticazione del servizio APN”
     - ID chiave: Copiare Key ID che si trova in Certificates, Identifiers & Profiles > Keys e selezionare la chiave che si vuole usare
-     - ID Team: Lo si trova in alto a destra sotto il nome
+    - ID Team: Lo si trova in alto a destra sotto il nome
 
 
 # Live Reload
 
 ## Su ADV
-
-    ionic capacitor run android -l --external
-
+```
+ionic capacitor run android -l --external
+```
 ## Senza aprire una nuova finestra
-
-    ionic serve --no-open
-
+```
+ionic serve --no-open
+```
 ## Con Server aperto
 
 `--host`: opzionale.
 
-    `ionic serve --external --host=192.168.99.209`
+`ionic serve --external --host=192.168.99.209`
 
 
 # Pubblicare app
@@ -509,4 +636,43 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 # Cambiare nome output apk
 
-https://www.geeksforgeeks.org/how-to-change-the-default-generated-apk-name-in-android-studio/
+[Link](https://www.geeksforgeeks.org/how-to-change-the-default-generated-apk-name-in-android-studio/)
+
+1. Updating your build.gradle file to change the APK file name
+```
+buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // add the code from below line.
+        applicationVariants.all{
+            // this method is use to rename your all apk weather
+            // it may be signed or unsigned(debug apk)
+            variant ->
+                variant.outputs.each{
+                    // on below line we are setting a
+                    // name to our apk as GFG.apk
+                    output->
+                        def name = "GFG.apk"
+                        // on below line we are setting the
+                        // outputFile Name to our apk file.
+                        output.outputFileName = name
+                }
+       }
+}
+```
+
+# Diagramma
+
+```mermaid
+stateDiagram
+    direction LR
+    [*] --> A
+    A --> B
+    state B {
+        direction LR
+        a --> b
+    }
+    B --> D
+```
