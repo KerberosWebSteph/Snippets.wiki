@@ -1,16 +1,39 @@
-# BUILD
+# Contenuti
 
-## Android 
+- [Build](#Build)
+  - [Init Capacitor](#Init-Capacitor)
+  - [Android](#Android)
+  - [iOS](#iOS)
+
+# Build
+
+## Init Capacitor
+
+Installing Capacitor to an existing Ionic Project:
+```
+ionic integrations enable capacitor
+```
+Install Capacitor Plugin Dependencies:
+```
+npm i @capacitor/app @capacitor/haptics @capacitor/keyboard @capacitor/status-bar
+```
+Add Platforms:
+```
+ionic capacitor add android
+ionic capacitor add ios
+```
+
+## Android
 
 Per aggiungere il progetto per android:
-```
+```shell
 ionic cap add android
 ```
 
 ### DEBUG
 
 Comandi per fare la build debug:
-```
+```shell
 NODE_ENV=dev ionic cap copy
 NODE_ENV=dev ionic cap sync
 NODE_ENV=dev ionic cap build android
@@ -23,7 +46,7 @@ Su Android Studio fare la Build per apk
 ### TEST
 
 Comandi per fare la build test:
-```
+```shell
 NODE_ENV=intest ionic cap copy -c=test
 NODE_ENV=intest ionic cap sync -c=test
 NODE_ENV=intest ionic cap build android -c=test
@@ -32,7 +55,7 @@ NODE_ENV=intest ionic cap build android -c=test
 
 ### PROD
 Comandi per fare la build prod:
-```
+```shell
 NODE_ENV=prod ionic cap copy -c=production
 NODE_ENV=prod ionic cap sync -c=production
 NODE_ENV=prod ionic cap build android -c=production
@@ -44,17 +67,22 @@ NODE_ENV=prod ionic cap build android -c=production
 
 ## iOS
 
+```
 - npm install @capacitor/ios
-    - sudo gem install cocoapods (se cocoa pods manca)
-- Ionic cap add iOS
+- sudo gem install cocoapods (se cocoa pods manca)
+- ionic cap add iOS
+```
 1. Right-click on Terminal in Finder
 2. Get Info
 3. Open with Rosetta
+
 I installed a gem that seems to be related to the symbol not found in the error:
-sudo gem install ffi 
+`sudo gem install ffi`
+```
 - ionic cap copy -c=production
 - ionic cap sync -c=production
 - NODE_ENV=prod ionic cap build ios -c=production
+```
 
 Per Google Auth
 - Copiare CLIENT_ID generato nel plist di firebase
@@ -115,54 +143,54 @@ cordova-res android --skip-config --copy
 
 ## DEBUG
 
-0. Nel caso non Firebase non creasse una chiave web in automatico, da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
+1. Nel caso non Firebase non creasse una chiave web in automatico, da [console.cloud.google.com](https://console.cloud.google.com/apis/credentials) creare nuove credenziali **_ID client OAuth_**
 
-	- Inserire localhost e localhost:8100
+    - Inserire localhost e localhost:8100
 	
-1. andare su Firebase e creare un'applicazione android
+2. andare su Firebase e creare un'applicazione android
 
-	- nome pacchetto uguale ad applicazione
-	- creare uno SHA1 con il seguente comando
-	- **password: android**
+    - nome pacchetto uguale ad applicazione
+    - creare uno SHA1 con il seguente comando
+    - **password: android**
 
+    ```
+    keytool -list -v -alias androiddebugkey -keystore Users/KW03\.android\debug.keystore
+    ```
 
-	  ```
-	  keytool -list -v -alias androiddebugkey -keystore Users/KW03\.android\debug.keystore
-	  ```
+3. Verrà creata su console.cloud.google.com una chiave tipo `Android` e una `Applicazione web`
+
+4. Usare la chiave `Applicazione web` creata nel punto 1) per autenticazione web e app.
+
+   - in index.html aggiungere
+
+      ```
+      <meta name="google-signin-scope" content="profile email" />
+      <meta name="google-signin-client_id" content="<token OAuth>" />
+      ```
 		
-2. Verrà creata su console.cloud.google.com una chiave tipo `Android` e una `Applicazione web`
+   - Aggiungere in capacitor.config.ts:
 
-3. Usare la chiave `Applicazione web` creata nel punto 1) per autenticazione web e app.
+      ```
+      "GoogleAuth": {
+        "scopes": ["profile","email"],
+        "serverClientId": "<token OAuth>",
+        "androidClientId": "<token OAuth>",
+        "clientId": "<token OAuth>",
+        "forceCodeForRefreshToken": true,
+        "grantOfflineAccess": false
+      }
+      ```
 
-	- in index.html aggiungere
+     - in string.xml (android > app > src > main > res)
 
-	   ```
-           <meta name="google-signin-scope" content="profile email" />
-	   <meta name="google-signin-client_id" content="<token OAuth>" />
-	   ```
-		
-	- Aggiungere in capacitor.config.ts:
-
-	   ```
-	   "GoogleAuth": {
-	     "scopes": ["profile","email"],
-	     "serverClientId": "<token OAuth>",
-	     "androidClientId": "<token OAuth>",
-	     "clientId": "<token OAuth>",
-	     "forceCodeForRefreshToken": true,
-	     "grantOfflineAccess": false
-	   }
-	   ```
-
-	- in string.xml (android > app > src > main > res)
-
-	  ```
-	  <string name="server_client_id"> <token OAuth> </string>
-	  ```
+       ```
+       <string name="server_client_id"> <token OAuth> </string>
+       ```
         
-        - Le api in capacitor.config.ts vanno messe a mano e non con l'env perchè nelle build carica prima il ts e poi l'environment, poi si possono usare le diverse api key usando i flavors di android
+     - Le api in capacitor.config.ts vanno messe a mano e non con l'env perchè nelle build carica prima il ts e poi l'environment, poi si possono usare le diverse api key usando i flavors di android
 
-4. Infine aggiungere `google-services.json` in `android/app` **(in base alla versione della build)**
+
+5. Infine aggiungere `google-services.json` in `android/app` **(in base alla versione della build)**
 
 > [VIDEO YOUTUBE](https://www.youtube.com/watch?v=GwtpoWZ_78E)
 
@@ -190,8 +218,8 @@ npx cap add android
 
 Quindi modificare `build.gradle` in `/android/app/build.gradle` e sotto il blocco `android` aggiungere
 
-```
-flavorDimensions "environment"
+```gradle
+flavorDimensions: "environment"
 productFlavors {
     free {
        dimension "environment"
@@ -216,7 +244,7 @@ Inoltre si possono cambiare le build come indicato [qui](https://developer.andro
 
 In `capacitor.config.ts` cambiare il file in:
 
-```
+```typescript
 import {CapacitorConfig} from '@capacitor/cli';
 
 let config: CapacitorConfig;
